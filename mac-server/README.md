@@ -1,13 +1,16 @@
-# HomeAudioSync Mac Server 0.4.0
-No Apple developer membership required. This is a local HTTP remote for the Music app and Airfoil (separate third-party commercial license). Airfoil handles real audio distribution, buffering and sync. No independent audio engine or automatic calibration is implemented. AppleScript and physical playback are not yet tested on macOS.
+# HomeAudioSync Mac Server 0.5.0 — Native
+Independent local web remote for macOS Music. No Airfoil, paid developer membership, or third-party Python packages required. Python 3 is required.
 
-## Start
-1. Download the repository ZIP from GitHub Code → Download ZIP and extract it. Open Terminal; type `cd ` then drag the extracted mac-server folder into Terminal and press Return.
-2. Check `python3 --version`; Python 3 is needed (install if absent). Launch Music and Airfoil. Pair Marshall with the Mac; confirm both HomePods appear in Airfoil.
-3. Find the Mac's private IPv4 address in System Settings → Network → active connection → Details → TCP/IP.
-4. Run `python3 server.py --bind YOUR_MAC_IPV4` (replace YOUR_MAC_IPV4 with the address). Keep the Terminal running and allow incoming connection if macOS asks. Approve Automation access to Music/Airfoil if prompted.
-5. On the iPhone, on the same trusted Wi-Fi, open the HTTP address printed in Terminal in Safari and enter the printed access key. Set Music as Airfoil source, connect the three speakers (not the iPhone), then play the chosen music. Use Airfoil Advanced Speaker Options if needed. Add the page to the Home Screen if Safari offers it.
-6. Stop with Ctrl+C. A restart generates a new access key. Keep Mac awake while playing; display can sleep.
+## Installation
+1. Download the repository ZIP from Code → Download ZIP. Extract it and open Terminal. Type `cd ` (with space), drag the extracted mac-server folder into Terminal, then press Return.
+2. Launch Music and pair the Marshall with the Mac in System Settings → Bluetooth. Both HomePods must be on the same home network.
+3. Run `python3 server.py` and open http://127.0.0.1:8765 on the Mac. Enter the key printed in Terminal. Allow macOS Automation access to Music if asked.
+4. Choose the HomePods in the web interface. The device list reflects Music's AppleScript route list, not acoustic confirmation. Check whether Marshall appears and can be selected in parallel.
+5. If not, investigate Audio MIDI Setup → Window → Show Audio Devices → + → Create Multi-Output Device. Connect the AirPlay devices first where available. If macOS permits combining the desired outputs, select the combined device as system output and select the computer route in Music. This is a manual experiment, not a guaranteed solution. Check physical playback on all three devices.
+6. Press Gerätebericht laden to inspect native macOS audio devices. Report failures with the exact error; do not share the access key.
+7. For iPhone remote access stop the server with Ctrl+C, look up the Mac's private IPv4 address under System Settings → Network → Details → TCP/IP, then run `python3 server.py --bind YOUR_MAC_IPV4` (replace the placeholder). Open the printed address in Safari on the same trusted Wi-Fi; enter the new key and add to Home Screen if offered. No GitHub Pages required for the remote.
+8. Keep the Mac awake while playing. Stop the server with Ctrl+C.
 
-## Security / limits
-Local HTTP only: the access key travels unencrypted; no Internet port forwarding; trusted private LAN only. GitHub Pages cannot reliably call a local HTTP API from HTTPS; use the local server URL instead. This is not a service worker PWA. No Apple Music catalog search in this remote; choose music on Mac or use Apple's own remote options. No automatic startup yet. No runtime or end-to-end testing on Mac/iPhone. If scripting fails, inspect the installed Airfoil scripting dictionary and grant appropriate Automation permissions. 
+## Status
+Implemented: native Music transport, master volume, Music route list/selection, system_profiler audio report, access-key-protected local HTTP remote.
+Not implemented: independent PCM distribution, separate Bluetooth delay, automatic calibration, continuous drift correction, catalog search, automated startup. No guarantee that the three devices are simultaneously accessible. Apple Music playback stays in Apple's Music app; no DRM bypass. Native AppleScript calls and actual output are not yet tested on macOS. Local HTTP is unencrypted: trusted home LAN only, no port forwarding.
