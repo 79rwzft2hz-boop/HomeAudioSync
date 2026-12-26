@@ -1,4 +1,5 @@
 # HomeAudioSync
-## Web-App
-In Settings → Pages choose Deploy from a branch, main, /docs, Save. Open https://79rwzft2hz-boop.github.io/HomeAudioSync/ in Safari and add to Home Screen. No developer membership needed. The web shell is cached after first successful online visit. Streaming requires internet.
-This web version opens Apple Music and supports local playback, audible test signals and saved latency planning; it does not apply independent speaker delays or enable simultaneous AirPlay/Bluetooth. Native bridge and optional Mac audio engine are future work. Never publish signing or MusicKit keys in this public repository.
+## Recommended: Mac server 0.5.0
+No Airfoil or paid Apple developer membership required. Local iPhone remote for native Music playback and device diagnostics. See [installation](mac-server/README.md). Actual simultaneous Bluetooth/AirPlay output and timing adjustment are not yet validated or implemented as independent audio engine.
+## GitHub Pages (optional diagnostic web app)
+Settings → Pages → Deploy from a branch → main → /docs. The web shell supports test signals and latency planning, not simultaneous Bluetooth/AirPlay output. Use the local Mac server URL to control playback; do not expose the server on the internet.
